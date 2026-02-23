@@ -1,0 +1,40 @@
+﻿@page "{id:int}"
+@model DetailsModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg p-5">
+                <nav class="mb-4">
+                    <a asp-page="/Index" class="text-decoration-none text-primary fw-bold">
+                        ← Back to Products
+                    </a>
+                </nav>
+
+                <div class="text-center mb-4">
+                    <h1 class="display-4 fw-bold">@Model.Product.Name</h1>
+                    <span class="badge bg-secondary">Product ID: #@Model.Product.Id</span>
+                </div>
+
+                <div class="row text-center mt-5">
+                    <div class="col-6 border-end">
+                        <p class="text-muted mb-1 text-uppercase small">Price</p>
+                        <h2 class="text-primary fw-bold">$@Model.Product.Price</h2>
+                    </div>
+                    <div class="col-6">
+                        <p class="text-muted mb-1 text-uppercase small">Availability</p>
+                        <h2 class="text-success fw-bold">@Model.Product.Count In Stock</h2>
+                    </div>
+                </div>
+
+                <div class="mt-5 d-grid gap-3">
+                    <button class="btn btn-dark btn-lg py-3">Add to Cart</button>
+                    <button class="btn btn-outline-dark">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
